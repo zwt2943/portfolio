@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宋传政 · 作品集</title>
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#333 transparent}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;background:#08080a;color:#e0e0e0;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ===== LOADING ===== */
+#loading{position:fixed;inset:0;z-index:9999;background:#08080a;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#loading.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader{width:40px;height:40px;border:2px solid rgba(201,169,110,.2);border-top-color:#c9a96e;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,backdrop-filter .4s,height .4s}
+nav.scrolled{background:rgba(8,8,10,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);height:60px;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-logo{font-size:18px;font-weight:600;letter-spacing:2px;color:#fff}
+.nav-links{display:flex;gap:32px;list-style:none;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.nav-links a{position:relative;padding:4px 0;color:#999;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:#c9a96e;transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.nav-toggle span{width:24px;height:1.5px;background:#fff;transition:all .3s}
+
+/* ===== HERO ===== */
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,169,110,.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 70%,rgba(201,169,110,.04) 0%,transparent 50%)}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(201,169,110,.03),transparent,rgba(201,169,110,.02),transparent);animation:heroRotate 30s linear infinite}
+@keyframes heroRotate{to{transform:rotate(360deg)}}
+.hero-content{position:relative;text-align:center;z-index:1}
+.hero-pre{font-size:13px;letter-spacing:6px;color:#c9a96e;text-transform:uppercase;margin-bottom:24px;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero h1{font-size:clamp(48px,8vw,96px);font-weight:200;color:#fff;letter-spacing:12px;line-height:1.1;margin-bottom:16px;opacity:0;animation:fadeUp .8s .5s forwards}
+.hero-sub{font-size:clamp(14px,2vw,16px);color:#777;letter-spacing:4px;opacity:0;animation:fadeUp .8s .7s forwards}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#555;font-size:10px;letter-spacing:3px;opacity:0;animation:fadeUp .8s 1s forwards}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,#c9a96e,transparent);animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%,100%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== SECTION COMMONS ===== */
+section{padding:120px 40px}
+.section-tag{font-size:12px;letter-spacing:4px;color:#c9a96e;text-transform:uppercase;margin-bottom:16px}
+.section-title{font-size:clamp(28px,4vw,48px);font-weight:200;color:#fff;letter-spacing:4px;margin-bottom:16px}
+.section-desc{font-size:15px;color:#666;max-width:520px;line-height:1.8;margin-bottom:60px}
+
+/* ===== ABOUT / PERSONAL INFO ===== */
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:60px;align-items:center;max-width:900px}
+.photo-frame{position:relative;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.1);aspect-ratio:3/4;background:#111}
+.photo-frame::before{content:'';position:absolute;inset:0;border:1px solid rgba(201,169,110,.15);border-radius:4px;z-index:1;pointer-events:none}
+.photo-img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.photo-frame:hover .photo-img{transform:scale(1.03)}
+.info-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.info-item{display:flex;flex-direction:column;gap:4px}
+.info-label{font-size:11px;letter-spacing:2px;color:#c9a96e;text-transform:uppercase}
+.info-value{font-size:14px;color:#ccc;line-height:1.5}
+
+/* ===== AWARDS ===== */
+.awards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.award-card{background:#111113;border:1px solid rgba(255,255,255,.06);border-radius:4px;overflow:hidden;cursor:pointer;transition:all .4s;group:true}
+.award-card:hover{transform:translateY(-4px);border-color:rgba(201,169,110,.3);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.award-img-wrap{aspect-ratio:1.414/1;overflow:hidden;position:relative;background:#0a0a0c}
+.award-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.award-card:hover .award-img-wrap img{transform:scale(1.05)}
+.award-info{padding:24px}
+.award-info h3{font-size:15px;font-weight:500;color:#fff;margin-bottom:8px;line-height:1.5}
+.award-info p{font-size:13px;color:#666}
+
+/* ===== RESUME ===== */
+.resume-section{background:#0a0a0d;border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.resume-section .section-title{margin-bottom:40px}
+.resume-content{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:start}
+.resume-summary h3{font-size:20px;font-weight:400;color:#fff;margin-bottom:24px;letter-spacing:2px}
+.resume-blocks{display:grid;gap:24px}
+.resume-block h4{font-size:14px;font-weight:500;color:#c9a96e;margin-bottom:8px;letter-spacing:1px}
+.resume-block p{font-size:14px;color:#888;line-height:1.8}
+.resume-actions{display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding-top:12px}
+.resume-btn{display:inline-flex;align-items:center;gap:12px;padding:16px 40px;border:1px solid rgba(201,169,110,.4);border-radius:2px;color:#c9a96e;font-size:14px;letter-spacing:3px;transition:all .4s;cursor:pointer;background:transparent}
+.resume-btn:hover{background:rgba(201,169,110,.08);border-color:#c9a96e;gap:20px}
+.resume-btn svg{width:16px;height:16px}
+
+/* ===== PORTFOLIO FILTER ===== */
+.filter-wrap{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.filter-btn{padding:8px 24px;border:1px solid rgba(255,255,255,.1);border-radius:100px;background:transparent;color:#888;font-size:13px;cursor:pointer;transition:all .3s;letter-spacing:1px;font-family:inherit}
+.filter-btn:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.filter-btn.active{background:rgba(201,169,110,.15);border-color:#c9a96e;color:#c9a96e}
+
+/* ===== PORTFOLIO GRID ===== */
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+.project-card{position:relative;border-radius:4px;overflow:hidden;cursor:pointer;background:#111113;border:1px solid rgba(255,255,255,.04);transition:all .5s}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 30px 80px rgba(0,0,0,.5);border-color:rgba(255,255,255,.1)}
+.project-card.hidden{display:none}
+.card-img-wrap{position:relative;overflow:hidden;aspect-ratio:1.414/1}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.project-card:hover .card-img-wrap img{transform:scale(1.08)}
+.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,10,.9) 0%,transparent 60%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:32px}
+.project-card:hover .card-overlay{opacity:1}
+.card-overlay span{color:#c9a96e;font-size:12px;letter-spacing:2px;border:1px solid rgba(201,169,110,.4);padding:6px 16px;border-radius:100px}
+.card-info{padding:24px}
+.card-info h3{font-size:18px;font-weight:500;color:#fff;margin-bottom:4px}
+.card-info .card-brand{font-size:13px;color:#c9a96e;letter-spacing:1px;margin-bottom:8px}
+.card-info p{font-size:13px;color:#666;line-height:1.6}
+.card-count{font-size:11px;color:#444;letter-spacing:2px;margin-top:8px;text-transform:uppercase}
+
+/* ===== LIGHTBOX ===== */
+.lightbox{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox-close{position:absolute;top:24px;right:24px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:rgba(255,255,255,.06);color:#fff;font-size:20px;cursor:pointer;border-radius:50%;transition:all .3s;z-index:10}
+.lightbox-close:hover{background:rgba(255,255,255,.15)}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:none;background:rgba(255,255,255,.06);color:#fff;font-size:20px;cursor:pointer;border-radius:50%;transition:all .3s;z-index:10}
+.lightbox-nav:hover{background:rgba(255,255,255,.15)}
+.lightbox-nav.prev{left:24px}
+.lightbox-nav.next{right:24px}
+.lightbox-content{max-width:90vw;max-height:85vh;position:relative}
+.lightbox-content img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:2px}
+.lightbox-counter{position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);color:#666;font-size:12px;letter-spacing:2px}
+.lightbox-caption{position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);color:#888;font-size:13px;text-align:center;white-space:nowrap}
+
+/* ===== FOOTER ===== */
+footer{padding:60px 40px;text-align:center;border-top:1px solid rgba(255,255,255,.04)}
+footer p{color:#444;font-size:12px;letter-spacing:2px}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .awards-grid{grid-template-columns:repeat(2,1fr)}
+  .portfolio-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-grid .photo-frame{max-width:200px}
+  .resume-content{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  section{padding:80px 20px}
+  nav{padding:0 20px}
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,8,10,.98);flex-direction:column;align-items:center;justify-content:center;gap:40px;font-size:16px}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:flex}
+  .awards-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr}
+  .hero h1{letter-spacing:6px}
+  .info-list{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;text-align:center}
+  .about-grid .photo-frame{margin:0 auto}
+  .resume-content{grid-template-columns:1fr}
+  .resume-actions{align-items:center}
+  .lightbox-nav{width:36px;height:36px;font-size:16px}
+  .lightbox-nav.prev{left:12px}
+  .lightbox-nav.next{right:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading"><div class="loader"></div></div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <a href="#" class="nav-logo">SONG</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">关于</a></li>
+    <li><a href="#works" class="active">作品</a></li>
+    <li><a href="#awards">荣誉</a></li>
+    <li><a href="#resume">简历</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-pre">网易智邮 · 内容营销岗</p>
+    <h1>宋传政</h1>
+    <p class="hero-sub">985广告学 · 大三在读 · 可立即到岗 · 一周五天</p>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- Personal Info -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div class="about-photo">
+      <div class="photo-frame">
+        <img src="证件照.jpg" alt="证件照" class="photo-img">
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-tag">· ABOUT ·</p>
+      <h2 class="section-title">个人信息</h2>
+      <div class="info-list">
+        <div class="info-item">
+          <span class="info-label">姓名</span>
+          <span class="info-value">宋传政</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">学校</span>
+          <span class="info-value">中央民族大学 · 广告学专业</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">年级</span>
+          <span class="info-value">大三在读</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">意向岗位</span>
+          <span class="info-value">网易智邮 · 内容营销岗</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">到岗时间</span>
+          <span class="info-value">可立即到岗 · 一周五天</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">技能</span>
+          <span class="info-value">品牌策划 · 广告创意 · 视觉设计 · 社媒运营 · 内容营销</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Awards -->
+<section id="awards">
+  <p class="section-tag">· HONORS ·</p>
+  <h2 class="section-title">荣誉奖项</h2>
+  <p class="section-desc">在专业竞赛中获得的认可与肯定，每一次参赛都是成长的印记。</p>
+  <div class="awards-grid">
+    <div class="award-card reveal" onclick="openLightbox('award',0)">
+      <div class="award-img-wrap">
+        <img src="2024第16届全国大学生广告艺术大赛.jpg" alt="第16届全国大学生广告艺术大赛" loading="lazy">
+      </div>
+      <div class="award-info">
+        <h3>第16届全国大学生广告艺术大赛</h3>
+        <p>2024 · 国家级学科竞赛</p>
+      </div>
+    </div>
+    <div class="award-card reveal" onclick="openLightbox('award',1)">
+      <div class="award-img-wrap">
+        <img src="青创北京2025年挑战杯三等奖.jpg" alt="青创北京挑战杯三等奖" loading="lazy">
+      </div>
+      <div class="award-info">
+        <h3>"青创北京"挑战杯三等奖</h3>
+        <p>2025 · 首都大学生创新创业竞赛</p>
+      </div>
+    </div>
+    <div class="award-card reveal" onclick="openLightbox('award',2)">
+      <div class="award-img-wrap">
+        <img src="学院奖优秀奖.jpg" alt="学院奖优秀奖" loading="lazy">
+      </div>
+      <div class="award-info">
+        <h3>学院奖优秀奖</h3>
+        <p>中国大学生广告艺术节学院奖</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Resume -->
+<section id="resume" class="resume-section">
+  <p class="section-tag">· RESUME ·</p>
+  <h2 class="section-title">个人简历</h2>
+  <div class="resume-content reveal">
+    <div class="resume-summary">
+      <h3>简历摘要</h3>
+      <div class="resume-blocks">
+        <div class="resume-block">
+          <h4>教育背景</h4>
+          <p>985高校 广告学专业 本科在读（大三），系统学习品牌策划、广告创意、市场营销等核心课程，具备扎实的专业理论基础。</p>
+        </div>
+        <div class="resume-block">
+          <h4>实践经历</h4>
+          <p>全链路运营经验：同时拥有产品直播运营、全域多平台投放、内容策划、剪辑设计、数据复盘实操经历，小红书 / 抖音 / 直播 / 达人合作所有工作都能独立承接，上手零门槛；<br><br>广告学专业底层能力：系统学习广告创意、市场调研、消费者心理，擅长挖掘 B 端外贸客户痛点，把复杂工具转化为易懂干货内容；<br><br>懂数据驱动运营：两段实习均以数据为核心迭代内容、活动、直播策略，不是单纯产出内容，能以「客户留资、产品获客」为目标做内容营销，贴合 ToB 业务商业化需求。</p>
+        </div>
+        <div class="resume-block">
+          <h4>专业能力</h4>
+          <p>擅长品牌视觉设计、广告创意策划、社交媒体内容运营。熟练使用Photoshop、Canva等设计工具，具备平面广告、海报设计、社媒运营的完整执行能力。</p>
+        </div>
+        <div class="resume-block">
+          <h4>求职意向</h4>
+          <p>目标岗位网易智邮内容营销岗，可立即到岗，每周可保证五天全天实习。期待将专业所学与实践经验应用于真实商业场景，在内容营销领域持续深耕。</p>
+        </div>
+      </div>
+    </div>
+    <div class="resume-actions">
+      <a href="【运营】宋传政--985广告学大三--可立即到岗，一周五天.pdf" target="_blank" class="resume-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载完整PDF简历
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section id="works">
+  <p class="section-tag">· WORKS ·</p>
+  <h2 class="section-title">作品精选</h2>
+  <p class="section-desc">涵盖品牌广告创意、海报设计、社交媒体运营等领域的实践作品。</p>
+
+  <div class="filter-wrap reveal">
+    <button class="filter-btn active" data-filter="all">全部作品</button>
+    <button class="filter-btn" data-filter="广告设计">广告设计</button>
+    <button class="filter-btn" data-filter="海报设计">海报设计</button>
+    <button class="filter-btn" data-filter="社媒运营">社媒运营</button>
+    <button class="filter-btn" data-filter="文案撰写">文案撰写</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+    <!-- 三九胃泰 · 广告创意 -->
+    <div class="project-card reveal" data-category="广告设计" data-project="sanjiu-creative">
+      <div class="card-img-wrap" onclick="openLightbox('sanjiu-creative',0)">
+        <img src="三九胃泰1.jpg" alt="三九胃泰广告创意" loading="lazy">
+        <div class="card-overlay"><span>查看作品集</span></div>
+      </div>
+      <div class="card-info">
+        <h3>三九胃泰 · 广告创意</h3>
+        <p class="card-brand">医药健康</p>
+        <p>以温暖治愈的视觉叙事，传递三九胃泰"关爱肠胃"的品牌温度。通过场景化构图建立情感共鸣，强化消费者对品牌的信赖感。</p>
+        <p class="card-count">3 张作品</p>
+      </div>
+    </div>
+
+    <!-- 三九胃泰 · 海报设计 -->
+    <div class="project-card reveal" data-category="海报设计" data-project="sanjiu-poster">
+      <div class="card-img-wrap" onclick="openLightbox('sanjiu-poster',0)">
+        <img src="三九胃泰海报1.jpg" alt="三九胃泰海报设计" loading="lazy">
+        <div class="card-overlay"><span>查看作品集</span></div>
+      </div>
+      <div class="card-info">
+        <h3>三九胃泰 · 海报设计</h3>
+        <p class="card-brand">医药健康</p>
+        <p>围绕产品核心卖点展开视觉表达，运用色彩对比与版式节奏，在有限空间内实现高效的品牌信息传达。</p>
+        <p class="card-count">3 张作品</p>
+      </div>
+    </div>
+
+    <!-- 三福 -->
+    <div class="project-card reveal" data-category="广告设计" data-project="sanfu">
+      <div class="card-img-wrap" onclick="openLightbox('sanfu',0)">
+        <img src="三福1.jpg" alt="三福品牌视觉" loading="lazy">
+        <div class="card-overlay"><span>查看作品集</span></div>
+      </div>
+      <div class="card-info">
+        <h3>三福 · 品牌视觉</h3>
+        <p class="card-brand">时尚零售</p>
+        <p>为三福百货打造年轻化品牌视觉体系，以活力配色与潮流元素呼应Z世代审美，强化品牌在年轻消费群体中的认知与好感。</p>
+        <p class="card-count">4 张作品</p>
+      </div>
+    </div>
+
+    <!-- 百岁山 -->
+    <div class="project-card reveal" data-category="广告设计" data-project="baisuishan">
+      <div class="card-img-wrap" onclick="openLightbox('baisuishan',0)">
+        <img src="百岁山1.png" alt="百岁山品牌广告" loading="lazy">
+        <div class="card-overlay"><span>查看作品集</span></div>
+      </div>
+      <div class="card-info">
+        <h3>百岁山 · 品牌广告</h3>
+        <p class="card-brand">高端矿泉水</p>
+        <p>延续百岁山"水中贵族"的品牌调性，以极简画面构建高级感，用留白与光影塑造优雅纯净的视觉意境。</p>
+        <p class="card-count">3 张作品</p>
+      </div>
+    </div>
+
+    <!-- 郁美净 -->
+    <div class="project-card reveal" data-category="广告设计" data-project="yumeijing">
+      <div class="card-img-wrap" onclick="openLightbox('yumeijing',0)">
+        <img src="郁美净1.jpg" alt="郁美净品牌广告" loading="lazy">
+        <div class="card-overlay"><span>查看作品集</span></div>
+      </div>
+      <div class="card-info">
+        <h3>郁美净 · 品牌广告</h3>
+        <p class="card-brand">国货护肤</p>
+        <p>挖掘郁美净经典国货的情感价值，以温情细腻的视觉语言激活消费者的童年记忆，焕新品牌年轻化表达。</p>
+        <p class="card-count">3 张作品</p>
+      </div>
+    </div>
+
+    <!-- 伢伢乐 -->
+    <div class="project-card reveal" data-category="广告设计" data-project="yayale">
+      <div class="card-img-wrap" onclick="openLightbox('yayale',0)">
+        <img src="作品伢伢乐1.png" alt="伢伢乐产品广告" loading="lazy">
+        <div class="card-overlay"><span>查看作品集</span></div>
+      </div>
+      <div class="card-info">
+        <h3>伢伢乐 · 产品广告</h3>
+        <p class="card-brand">儿童牙膏</p>
+        <p>用童趣插画与明亮色彩打造伢伢乐儿童牙膏的视觉体系，将"防蛀护齿"功能点转化为孩子易于接受的趣味视觉故事。</p>
+        <p class="card-count">3 张作品</p>
+      </div>
+    </div>
+
+    <!-- 快直播事务所 -->
+    <div class="project-card reveal" data-category="社媒运营" data-project="kuai-live">
+      <div class="card-img-wrap" onclick="openLightbox('kuai-live',0)">
+        <img src="社媒账号运营--快直播事务所1.jpg" alt="快直播事务所社媒运营" loading="lazy">
+        <div class="card-overlay"><span>查看作品集</span></div>
+      </div>
+      <div class="card-info">
+        <h3>快直播事务所 · 社媒运营</h3>
+        <p class="card-brand">直播传媒</p>
+        <p>负责快直播事务所社交媒体账号的整体运营，包括内容策划、视觉排版与用户互动策略，实现品牌社媒影响力的系统性增长。</p>
+        <p class="card-count">4 张作品</p>
+      </div>
+    </div>
+
+    <!-- 布鲁可变形金刚 · 文案撰写 -->
+    <div class="project-card reveal" data-category="文案撰写" data-project="blokees">
+      <div class="card-img-wrap" onclick="openLightbox('blokees',0)">
+        <img src="_blokees_cover.jpg" alt="布鲁可变形金刚策划案" loading="lazy">
+        <div class="card-overlay"><span>查看策划案</span></div>
+      </div>
+      <div class="card-info">
+        <h3>布鲁可变形金刚 · 营销策划</h3>
+        <p class="card-brand">积木玩具</p>
+        <p>「领袖之证源年」整合营销全案策划，基于AISAS+模型设计7个月长效Campaign，涵盖KOL种草、盲盒裂变、双11大促、IP内容传播等全链路策略，目标打造布鲁可变形金刚新品上市声量与转化双增长。</p>
+        <p class="card-count">5 页策划案</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 宋传政 SONG CHUANZHENG · 网易智邮内容营销岗</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <button class="lightbox-nav prev" onclick="lightboxNav(-1)">&#8249;</button>
+  <button class="lightbox-nav next" onclick="lightboxNav(1)">&#8250;</button>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<script>
+// ===== LOADING =====
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loading').classList.add('hidden'),400)
+})
+
+// ===== NAV SCROLL =====
+const nav=document.getElementById('nav')
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60)
+})
+
+// ===== MOBILE NAV =====
+document.getElementById('navToggle').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open')
+})
+
+// ===== REVEAL ON SCROLL =====
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:.15})
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
+
+// ===== PORTFOLIO DATA =====
+const portfolioData={
+  'award':{
+    title:'荣誉证书',
+    images:[
+      '2024第16届全国大学生广告艺术大赛.jpg',
+      '青创北京2025年挑战杯三等奖.jpg',
+      '学院奖优秀奖.jpg'
+    ],
+    captions:[
+      '第16届全国大学生广告艺术大赛',
+      '"青创北京"2025年"挑战杯"三等奖',
+      '学院奖优秀奖'
+    ]
+  },
+  'sanjiu-creative':{
+    title:'三九胃泰 · 广告创意',
+    images:['三九胃泰1.jpg','三九胃泰2.jpg','三九胃泰3.jpg'],
+    captions:['三九胃泰广告创意 ①','三九胃泰广告创意 ②','三九胃泰广告创意 ③']
+  },
+  'sanjiu-poster':{
+    title:'三九胃泰 · 海报设计',
+    images:['三九胃泰海报1.jpg','三九胃泰海报2.jpg','三九胃泰海报3.jpg'],
+    captions:['三九胃泰海报设计 ①','三九胃泰海报设计 ②','三九胃泰海报设计 ③']
+  },
+  'sanfu':{
+    title:'三福 · 品牌视觉',
+    images:['三福1.jpg','三福2.jpg','三福3.jpg','三福4.jpg'],
+    captions:['三福品牌视觉 ①','三福品牌视觉 ②','三福品牌视觉 ③','三福品牌视觉 ④']
+  },
+  'baisuishan':{
+    title:'百岁山 · 品牌广告',
+    images:['百岁山1.png','百岁山2.png','百岁山3.png'],
+    captions:['百岁山品牌广告 ①','百岁山品牌广告 ②','百岁山品牌广告 ③']
+  },
+  'yumeijing':{
+    title:'郁美净 · 品牌广告',
+    images:['郁美净1.jpg','郁美净2.jpg','郁美净3.jpg'],
+    captions:['郁美净品牌广告 ①','郁美净品牌广告 ②','郁美净品牌广告 ③']
+  },
+  'yayale':{
+    title:'伢伢乐 · 产品广告',
+    images:['作品伢伢乐1.png','作品伢伢乐2.png','作品伢伢乐3.png'],
+    captions:['伢伢乐产品广告 ①','伢伢乐产品广告 ②','伢伢乐产品广告 ③']
+  },
+  'blokees':{
+    title:'布鲁可变形金刚 · 营销策划案',
+    images:[
+      '_blokees_page1.jpg','_blokees_page2.jpg','_blokees_page3.jpg',
+      '_blokees_page4.jpg','_blokees_page5.jpg'
+    ],
+    captions:[
+      '封面与目录','市场分析与消费者洞察','7-8月|预热期策略',
+      '9-10月|引爆期策略','11月-1月|双11+年货节收尾'
+    ]
+  },
+  'kuai-live':{
+    title:'快直播事务所 · 社媒运营',
+    images:[
+      '社媒账号运营--快直播事务所1.jpg',
+      '社媒账号运营--快直播事务所2.jpg',
+      '社媒账号运营--快直播事务所3.jpg',
+      '社媒账号运营--快直播事务所4.jpg'
+    ],
+    captions:[
+      '快直播事务所社媒运营 ①',
+      '快直播事务所社媒运营 ②',
+      '快直播事务所社媒运营 ③',
+      '快直播事务所社媒运营 ④'
+    ]
+  }
+}
+
+let currentProject=null
+let currentIndex=0
+
+function openLightbox(projectId,index){
+  currentProject=projectId
+  currentIndex=index
+  const data=portfolioData[projectId]
+  document.getElementById('lightboxImg').src=data.images[index]
+  document.getElementById('lightboxCounter').textContent=`${index+1} / ${data.images.length}`
+  document.getElementById('lightboxCaption').textContent=data.captions[index]
+  document.getElementById('lightbox').classList.add('open')
+  document.body.style.overflow='hidden'
+}
+
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open')
+  document.body.style.overflow=''
+}
+
+function lightboxNav(dir){
+  const data=portfolioData[currentProject]
+  currentIndex=(currentIndex+dir+data.images.length)%data.images.length
+  document.getElementById('lightboxImg').src=data.images[currentIndex]
+  document.getElementById('lightboxCounter').textContent=`${currentIndex+1} / ${data.images.length}`
+  document.getElementById('lightboxCaption').textContent=data.captions[currentIndex]
+}
+
+document.getElementById('lightbox').addEventListener('click',function(e){
+  if(e.target===this)closeLightbox()
+})
+
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('lightbox').classList.contains('open'))return
+  if(e.key==='Escape')closeLightbox()
+  if(e.key==='ArrowLeft')lightboxNav(-1)
+  if(e.key==='ArrowRight')lightboxNav(1)
+})
+
+// ===== FILTER =====
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'))
+    this.classList.add('active')
+    const filter=this.dataset.filter
+    document.querySelectorAll('.project-card').forEach(card=>{
+      if(filter==='all'||card.dataset.category===filter){
+        card.classList.remove('hidden')
+        setTimeout(()=>observer.observe(card),100)
+      }else{
+        card.classList.add('hidden')
+      }
+    })
+  })
+})
+
+// ===== SMOOTH NAV ACTIVE =====
+const sections=document.querySelectorAll('section[id]')
+window.addEventListener('scroll',()=>{
+  let current=''
+  sections.forEach(s=>{
+    if(window.scrollY>=s.offsetTop-200)current=s.id
+  })
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')===`#${current}`)
+  })
+})
+</script>
+</body>
+</html>

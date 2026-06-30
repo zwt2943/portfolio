@@ -1,0 +1,13 @@
+# Temp / extracted files
+_resume_preview.png
+_resume_img_0.png
+_resume_img_0.jpg
+_resume_small.jpg
+_r.jpg
+_photo_*.jpg
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/
